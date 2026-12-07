@@ -1,0 +1,291 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#20364d">
+  <meta name="description" content="NJ Holdings — an umbrella business brand focused on enterprise, ventures and growth.">
+  <title>NJ Holdings | Building What Comes Next</title>
+  <style>
+    :root {
+      --navy: #20364d;
+      --navy-deep: #142638;
+      --blue-soft: #eaf0f5;
+      --gold: #b49a68;
+      --gold-light: #d7c8a7;
+      --ink: #17232e;
+      --muted: #667482;
+      --paper: #fbfcfd;
+      --white: #fff;
+      --line: #e3e8ed;
+      --max: 1160px;
+      --shadow: 0 18px 55px rgba(20,38,56,.10);
+    }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0; font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      color: var(--ink); background: var(--paper); line-height: 1.6;
+    }
+    a { color: inherit; text-decoration: none; }
+    .wrap { width: min(var(--max), calc(100% - 44px)); margin: 0 auto; }
+    .topbar { background: var(--navy-deep); color: #e8edf2; font-size: 12px; letter-spacing: .12em; text-transform: uppercase; }
+    .topbar .wrap { display:flex; justify-content:space-between; gap:12px; padding:10px 0; }
+    header { position: sticky; top: 0; z-index: 10; background: rgba(251,252,253,.94); backdrop-filter: blur(14px); border-bottom:1px solid rgba(227,232,237,.85); }
+    .nav { min-height: 78px; display:flex; align-items:center; justify-content:space-between; gap:20px; }
+    .brand { display:flex; align-items:center; gap:12px; font-weight:800; letter-spacing:.12em; color:var(--navy); }
+    .brand-mark { width:40px; height:40px; display:grid; place-items:center; border:1.5px solid var(--gold); color:var(--navy); font-family:Georgia,serif; font-size:18px; letter-spacing:-.08em; }
+    .brand-name { font-size:14px; line-height:1.15; }
+    .brand-name small { display:block; margin-top:4px; font-size:9px; color:var(--muted); letter-spacing:.24em; font-weight:600; }
+    nav { display:flex; align-items:center; gap:27px; font-size:13px; color:#455462; }
+    nav a:hover { color:var(--gold); }
+    .nav-cta, .button { display:inline-flex; align-items:center; justify-content:center; border:1px solid var(--navy); background:var(--navy); color:white; padding:12px 18px; font-size:12px; letter-spacing:.07em; text-transform:uppercase; transition:.2s; }
+    .nav-cta:hover, .button:hover { background:var(--navy-deep); transform:translateY(-1px); }
+    .menu-btn { display:none; border:1px solid var(--line); background:white; padding:9px 12px; color:var(--navy); font-size:20px; }
+    .hero { position:relative; overflow:hidden; background:linear-gradient(118deg, #172b3e 0%, #243f59 58%, #35516b 100%); color:white; }
+    .hero:before { content:""; position:absolute; width:520px; height:520px; border:1px solid rgba(215,200,167,.22); border-radius:50%; right:-120px; top:-210px; box-shadow:0 0 0 55px rgba(215,200,167,.035),0 0 0 110px rgba(215,200,167,.025); }
+    .hero:after { content:""; position:absolute; width:260px; height:260px; border:1px solid rgba(215,200,167,.18); transform:rotate(45deg); right:14%; bottom:-205px; }
+    .hero-inner { position:relative; z-index:1; min-height:590px; display:grid; grid-template-columns:1.1fr .9fr; align-items:center; gap:55px; padding:85px 0; }
+    .eyebrow { color:var(--gold-light); text-transform:uppercase; letter-spacing:.22em; font-size:11px; font-weight:700; }
+    h1 { margin:18px 0 20px; font-family:Georgia,"Times New Roman",serif; font-weight:400; font-size:clamp(42px,6vw,74px); line-height:1.06; letter-spacing:-.035em; max-width:700px; }
+    .hero p { max-width:540px; color:#d8e0e7; font-size:16px; line-height:1.85; }
+    .hero-actions { display:flex; gap:13px; flex-wrap:wrap; margin-top:32px; }
+    .button.gold { border-color:var(--gold); background:var(--gold); color:#172b3e; font-weight:700; }
+    .button.outline { border-color:rgba(255,255,255,.45); background:transparent; color:white; }
+    .hero-panel { border:1px solid rgba(215,200,167,.45); padding:32px; background:rgba(9,24,38,.20); backdrop-filter:blur(4px); max-width:390px; justify-self:end; width:100%; }
+    .hero-panel .monogram { font-family:Georgia,serif; font-size:86px; color:var(--gold-light); line-height:1; letter-spacing:-.09em; }
+    .hero-panel .rule { height:1px; background:rgba(215,200,167,.55); margin:24px 0 18px; }
+    .hero-panel strong { display:block; font-size:12px; letter-spacing:.18em; text-transform:uppercase; font-weight:600; }
+    .hero-panel span { display:block; color:#c7d1da; font-size:13px; margin-top:8px; }
+    section { padding:92px 0; }
+    .section-head { max-width:650px; margin-bottom:42px; }
+    .section-head .eyebrow { color:#9a8152; }
+    h2 { font-family:Georgia,"Times New Roman",serif; font-weight:400; font-size:clamp(32px,4vw,48px); line-height:1.15; color:var(--navy); margin:12px 0 15px; letter-spacing:-.025em; }
+    .section-head p { color:var(--muted); margin:0; }
+    .intro-grid { display:grid; grid-template-columns:1fr 1fr; gap:70px; align-items:start; }
+    .intro-copy { color:#53616e; font-size:15px; }
+    .intro-copy p { margin:0 0 16px; }
+    .statline { border-top:1px solid var(--line); margin-top:28px; padding-top:22px; display:flex; gap:34px; }
+    .statline strong { display:block; color:var(--navy); font:30px Georgia,serif; }
+    .statline span { display:block; color:var(--muted); font-size:11px; letter-spacing:.1em; text-transform:uppercase; }
+    .principles { background:var(--blue-soft); }
+    .cards { display:grid; grid-template-columns:repeat(4,1fr); gap:16px; }
+    .card { background:white; border:1px solid #e0e7ed; padding:25px 22px 27px; min-height:245px; transition:.2s; }
+    .card:hover { transform:translateY(-4px); box-shadow:var(--shadow); border-color:#c9d4de; }
+    .card .num { color:var(--gold); font:24px Georgia,serif; }
+    .card h3 { color:var(--navy); font:23px Georgia,serif; font-weight:400; margin:24px 0 10px; }
+    .card p { color:var(--muted); font-size:13px; margin:0; }
+    .portfolio { display:grid; grid-template-columns:repeat(2,1fr); gap:18px; }
+    .venture { padding:30px; border:1px solid var(--line); background:white; display:flex; gap:20px; align-items:flex-start; }
+    .venture-icon { width:48px; height:48px; flex:0 0 48px; border:1px solid var(--gold-light); color:var(--gold); display:grid; place-items:center; font-size:20px; }
+    .venture h3 { margin:0 0 8px; font:24px Georgia,serif; color:var(--navy); font-weight:400; }
+    .venture p { margin:0; color:var(--muted); font-size:13px; }
+    .note { margin-top:22px; padding:14px 17px; border-left:2px solid var(--gold); background:#f5f7f9; color:#64717c; font-size:12px; }
+    .cta-band { background:var(--navy); color:white; }
+    .cta-inner { display:flex; justify-content:space-between; align-items:center; gap:30px; }
+    .cta-band h2 { color:white; margin:0 0 10px; }
+    .cta-band p { color:#d0d9e1; margin:0; max-width:620px; font-size:14px; }
+    .cta-band .button { white-space:nowrap; background:var(--gold); color:#142638; border-color:var(--gold); }
+    .contact-grid { display:grid; grid-template-columns:1fr 1fr; gap:60px; }
+    .contact-card { background:white; border:1px solid var(--line); padding:30px; }
+    .contact-card h3 { font:24px Georgia,serif; font-weight:400; color:var(--navy); margin:0 0 12px; }
+    .contact-card p { color:var(--muted); font-size:13px; margin:0 0 18px; }
+    .contact-placeholder { font-size:12px; color:#8b6e3d; background:#faf7f0; padding:12px 14px; border:1px solid #eee4d2; }
+    footer { background:#101f2d; color:#c4ced7; padding:28px 0; font-size:11px; }
+    .footer-inner { display:flex; justify-content:space-between; align-items:center; gap:20px; }
+    footer strong { color:white; letter-spacing:.15em; }
+    footer a { color:#e2d3b3; }
+    @media (max-width:900px) {
+      nav { gap:15px; }
+      .cards { grid-template-columns:repeat(2,1fr); }
+      .hero-inner { gap:25px; }
+    }
+    @media (max-width:700px) {
+      .wrap { width:min(var(--max),calc(100% - 34px)); }
+      .topbar .wrap { font-size:9px; letter-spacing:.08em; }
+      .nav { min-height:68px; }
+      .menu-btn { display:block; }
+      nav { display:none; position:absolute; top:68px; left:0; right:0; background:var(--paper); padding:18px 22px 22px; border-bottom:1px solid var(--line); flex-direction:column; align-items:stretch; gap:0; }
+      nav.open { display:flex; }
+      nav a { padding:12px 0; border-bottom:1px solid var(--line); }
+      nav .nav-cta { margin-top:14px; text-align:center; }
+      .hero-inner { min-height:auto; grid-template-columns:1fr; padding:72px 0 65px; }
+      .hero-panel { justify-self:start; max-width:100%; padding:24px; }
+      .hero-panel .monogram { font-size:65px; }
+      section { padding:67px 0; }
+      .intro-grid,.contact-grid { grid-template-columns:1fr; gap:28px; }
+      .statline { gap:22px; }
+      .cards { grid-template-columns:1fr; }
+      .card { min-height:190px; }
+      .portfolio { grid-template-columns:1fr; }
+      .venture { padding:23px; }
+      .cta-inner { align-items:flex-start; flex-direction:column; }
+      .footer-inner { flex-direction:column; align-items:flex-start; }
+    }
+  </style>
+</head>
+<body>
+  <div class="topbar"><div class="wrap"><span>Enterprise • Ventures • Opportunities</span><span>Zimbabwe</span></div></div>
+  <header>
+    <div class="wrap nav">
+      <a class="brand" href="#home" aria-label="NJ Holdings home">
+        <span class="brand-mark">NJ</span>
+        <span class="brand-name">NJ HOLDINGS<small>BUSINESS GROUP</small></span>
+      </a>
+      <button class="menu-btn" id="menuBtn" aria-label="Open navigation" aria-expanded="false">☰</button>
+      <nav id="mainNav">
+        <a href="#about">About</a>
+        <a href="#ventures">Our Ventures</a>
+        <a href="#principles">Our Approach</a>
+        <a href="#opportunities">Opportunities</a>
+        <a class="nav-cta" href="#contact">Get in touch</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero" id="home">
+      <div class="wrap hero-inner">
+        <div>
+          <div class="eyebrow">A diversified business group</div>
+          <h1>Vision.<br>Enterprise.<br>Growth.</h1>
+          <p>NJ Holdings is a business brand bringing together entrepreneurial thinking, creative enterprise and opportunities for long-term growth.</p>
+          <div class="hero-actions">
+            <a class="button gold" href="#ventures">Explore our ventures</a>
+            <a class="button outline" href="#about">Discover NJ Holdings</a>
+          </div>
+        </div>
+        <div class="hero-panel">
+          <div class="monogram">NJ.</div>
+          <div class="rule"></div>
+          <strong>Vision. Enterprise. Growth.</strong>
+          <span>One group. Multiple areas of opportunity.</span>
+        </div>
+      </div>
+    </section>
+
+    <section id="about">
+      <div class="wrap">
+        <div class="section-head">
+          <div class="eyebrow">Who we are</div>
+          <h2>A platform for ideas, enterprise and expansion.</h2>
+          <p>Our focus is on developing a connected portfolio of business activities, with each venture contributing its own skills, services and opportunities.</p>
+        </div>
+        <div class="intro-grid">
+          <div class="intro-copy">
+            <p>NJ Holdings is the umbrella business brand for a growing range of business interests. It provides a central identity through which ventures can be presented, developed and connected.</p>
+            <p>From creative services to financial-market activity and new business initiatives, the group's direction is guided by initiative, professionalism and a commitment to continuous development.</p>
+          </div>
+          <div class="intro-copy">
+            <p>We believe strong businesses are built through clear thinking, consistent execution and relationships that create mutual value.</p>
+            <div class="statline">
+              <div><strong>01</strong><span>Parent brand</span></div>
+              <div><strong>∞</strong><span>Room to grow</span></div>
+              <div><strong>01</strong><span>Shared vision</span></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="principles" id="principles">
+      <div class="wrap">
+        <div class="section-head">
+          <div class="eyebrow">Our approach</div>
+          <h2>Built around purposeful growth.</h2>
+          <p>The principles that shape how we approach opportunities and develop our ventures.</p>
+        </div>
+        <div class="cards">
+          <article class="card"><div class="num">01</div><h3>Entrepreneurship</h3><p>Recognising opportunities and turning ideas into practical business initiatives.</p></article>
+          <article class="card"><div class="num">02</div><h3>Professionalism</h3><p>Building trust through clear communication, responsibility and quality work.</p></article>
+          <article class="card"><div class="num">03</div><h3>Innovation</h3><p>Remaining open to better ways of working, creating and serving the market.</p></article>
+          <article class="card"><div class="num">04</div><h3>Long-term vision</h3><p>Making thoughtful decisions with sustainable development in mind.</p></article>
+        </div>
+      </div>
+    </section>
+
+    <section id="ventures">
+      <div class="wrap">
+        <div class="section-head">
+          <div class="eyebrow">Our areas of activity</div>
+          <h2>Different ventures. One wider vision.</h2>
+          <p>Explore the business areas currently associated with the NJ brand and its developing portfolio.</p>
+        </div>
+        <div class="portfolio">
+          <article class="venture">
+            <div class="venture-icon">✦</div>
+            <div><h3>NJ Tha Photographer</h3><p>Photography, visual storytelling and creative media services.</p></div>
+          </article>
+          <article class="venture">
+            <div class="venture-icon">↗</div>
+            <div><h3>NJ Tha Trader</h3><p>Financial-market trading activities, market education and the development of trading skills.</p></div>
+          </article>
+          <article class="venture">
+            <div class="venture-icon">◇</div>
+            <div><h3>Business Ventures</h3><p>Entrepreneurial projects, commercial initiatives and new business opportunities.</p></div>
+          </article>
+          <article class="venture">
+            <div class="venture-icon">◎</div>
+            <div><h3>Future Investments</h3><p>A space for future investment interests and strategic opportunities as the portfolio develops.</p></div>
+          </article>
+        </div>
+        <div class="note">NJ Holdings is currently presented as a business brand. The ventures shown represent areas of activity and planned development; this website does not imply that NJ Holdings is a registered holding company or that the ventures are legally registered subsidiaries.</div>
+      </div>
+    </section>
+
+    <section class="cta-band" id="opportunities">
+      <div class="wrap cta-inner">
+        <div>
+          <div class="eyebrow">Connect with us</div>
+          <h2>Good opportunities begin with a conversation.</h2>
+          <p>For business enquiries, collaborations and partnership discussions, get in touch with NJ Holdings.</p>
+        </div>
+        <a class="button" href="#contact">Start a conversation</a>
+      </div>
+    </section>
+
+    <section id="contact">
+      <div class="wrap">
+        <div class="section-head">
+          <div class="eyebrow">Contact</div>
+          <h2>Let's explore what we can build together.</h2>
+          <p>Use the contact details below once they have been confirmed and added to the website.</p>
+        </div>
+        <div class="contact-grid">
+          <div class="intro-copy">
+            <p>We welcome enquiries relating to our ventures, potential collaborations and future business opportunities.</p>
+            <p><strong>NJ Holdings</strong><br>Zimbabwe</p>
+          </div>
+          <div class="contact-card">
+            <h3>Business enquiries</h3>
+            <p>For business enquiries, collaborations and partnership discussions, email us at tgoozera@gmail.com.</p>
+            <div class="contact-placeholder">Email: <a href="mailto:tgoozera@gmail.com"><strong>tgoozera@gmail.com</strong></a></div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="wrap footer-inner">
+      <div><strong>NJ HOLDINGS</strong><br><span>Vision. Enterprise. Growth.</span></div>
+      <div>© <span id="year"></span> NJ Holdings. All rights reserved. <span> NJ Holdings is a business brand.</span></div>
+    </div>
+  </footer>
+  <script>
+    const menuBtn = document.getElementById('menuBtn');
+    const nav = document.getElementById('mainNav');
+    menuBtn.addEventListener('click', () => {
+      const open = nav.classList.toggle('open');
+      menuBtn.setAttribute('aria-expanded', String(open));
+      menuBtn.textContent = open ? '×' : '☰';
+    });
+    nav.querySelectorAll('a').forEach(link => link.addEventListener('click', () => {
+      nav.classList.remove('open');
+      menuBtn.setAttribute('aria-expanded', 'false');
+      menuBtn.textContent = '☰';
+    }));
+    document.getElementById('year').textContent = new Date().getFullYear();
+  </script>
+</body>
+</html>
